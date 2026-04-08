@@ -1,0 +1,35 @@
+<mat-card *ngIf="mission" style="margin: 20px;">
+  <img
+    *ngIf="mission.links.mission_patch_small"
+    [src]="mission.links.mission_patch_small"
+    width="120"
+  >
+
+  <h1>{{ mission.mission_name }}</h1>
+  <p>Flight Number: {{ mission.flight_number }}</p>
+  <p>Launch Year: {{ mission.launch_year }}</p>
+  <p>{{ mission.details || 'No details available.' }}</p>
+
+  <p>Rocket Name: {{ mission.rocket.rocket_name }}</p>
+  <p>Rocket Type: {{ mission.rocket.rocket_type }}</p>
+
+  <p *ngIf="mission.links.article_link">
+    <a [href]="mission.links.article_link" target="_blank">Article</a>
+  </p>
+
+  <p *ngIf="mission.links.wikipedia">
+    <a [href]="mission.links.wikipedia" target="_blank">Wikipedia</a>
+  </p>
+
+  <p *ngIf="mission.links.video_link">
+    <a [href]="mission.links.video_link" target="_blank">Video</a>
+  </p>
+</mat-card>
+
+<p *ngIf="!mission && !errorMessage" style="margin: 20px;">
+  Loading mission details...
+</p>
+
+<p *ngIf="errorMessage" style="margin: 20px;">
+  {{ errorMessage }}
+</p>

@@ -1,0 +1,21 @@
+<app-missionfilter (yearSelected)="onYearSelected($event)"></app-missionfilter>
+
+<mat-card *ngFor="let mission of missions" style="margin: 20px;">
+  <img
+    *ngIf="mission.links.mission_patch_small"
+    [src]="mission.links.mission_patch_small"
+    width="100"
+  >
+
+  <h2>{{ mission.mission_name }}</h2>
+  <p>Flight Number: {{ mission.flight_number }}</p>
+  <p>Launch Year: {{ mission.launch_year }}</p>
+  <p>{{ mission.details || 'No details available.' }}</p>
+
+  <p>Rocket Name: {{ mission.rocket.rocket_name }}</p>
+  <p>Rocket Type: {{ mission.rocket.rocket_type }}</p>
+
+  <button mat-raised-button (click)="viewDetails(mission)">
+    View Details
+  </button>
+</mat-card>
